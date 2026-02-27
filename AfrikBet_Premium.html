@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>⚽ AfrikBet – Paris Football Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* =============================================
+   AFRIKBET – PREMIUM FOOTBALL BETTING GAME
+   Single HTML file · Mobile First · Dark Theme
+============================================= */
+:root {
+  --bg:        #080c14;
+  --bg2:       #0f1520;
+  --bg3:       #161e2e;
+  --border:    #1e2d45;
+  --green:     #00e676;
+  --green-dim: #00a152;
+  --green-dk:  #00210f;
+  --gold:      #ffd600;
+  --red:       #ff3d3d;
+  --blue:      #2979ff;
+  --text:      #e8eaf0;
+  --muted:     #546e7a;
+  --font-h:    'Bebas Neue', sans-serif;
+  --font-b:    'Nunito', sans-serif;
+  --r:         14px;
+  --r2:        20px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:15px;overflow-x:hidden;}
+
+/* ── SCREENS ── */
+.screen{display:none;flex-direction:column;min-height:100vh;animation:fadeIn .35s ease;}
+.screen.active{display:flex;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ── HEADER ── */
+.top-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:50;
+}
+.logo{font-family:var(--font-h);font-size:1.8rem;letter-spacing:2px;color:var(--green);line-height:1;}
+.logo span{color:var(--gold);}
+.balance-pill{
+  background:var(--green-dk);border:1px solid var(--green);
+  border-radius:50px;padding:6px 16px;
+  font-weight:800;font-size:0.85rem;color:var(--green);
+  display:flex;align-items:center;gap:6px;
+}
+
+/* ── FORMS ── */
+.page-wrap{padding:20px 16px;flex:1;}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:22px 18px;margin-bottom:16px;}
+.card-title{font-family:var(--font-h);font-size:1.5rem;letter-spacing:1px;margin-bottom:18px;color:var(--green);}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+.field input,.field select{
+  width:100%;background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:var(--r);padding:13px 16px;
+  color:var(--text);font-family:var(--font-b);font-size:0.95rem;outline:none;
+  transition:border-color .2s;
+}
+.field input:focus,.field select:focus{border-color:var(--green);}
+.field input::placeholder{color:var(--muted);}
+
+.btn{
+  width:100%;padding:15px;border:none;border-radius:var(--r);cursor:pointer;
+  font-family:var(--font-b);font-size:1rem;font-weight:800;
+  transition:all .2s;margin-top:4px;
+}
+.btn-green{background:var(--green);color:#000;}
+.btn-green:hover{background:#33eb91;box-shadow:0 0 20px rgba(0,230,118,.4);}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-gold{background:var(--gold);color:#000;}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text);}
+.btn-red{background:var(--red);color:#fff;}
+.btn-sm{padding:10px 18px;width:auto;font-size:0.85rem;}
+
+/* ── PAYMENT OPTIONS ── */
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.pay-opt{
+  background:var(--bg3);border:2px solid var(--border);border-radius:var(--r);
+  padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;
+}
+.pay-opt.selected{border-color:var(--green);background:var(--green-dk);}
+.pay-opt .pay-icon{font-size:1.6rem;margin-bottom:4px;}
+.pay-opt .pay-name{font-size:0.8rem;font-weight:700;}
+
+/* ── QUICK AMOUNTS ── */
+.quick-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.quick-btn{
+  background:var(--bg3);border:1px solid var(--border);border-radius:50px;
+  padding:6px 14px;font-family:var(--font-b);font-size:0.8rem;font-weight:700;
+  color:var(--muted);cursor:pointer;transition:all .2s;
+}
+.quick-btn:hover,.quick-btn.active{border-color:var(--green);color:var(--green);}
+
+/* ── MENU PRINCIPAL ── */
+.user-hero{
+  background:linear-gradient(135deg,#0a1a0d,#0f1520);
+  border:1px solid var(--border);border-radius:var(--r2);
+  padding:22px;margin-bottom:16px;
+  display:flex;align-items:center;gap:16px;
+}
+.avatar{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-h);font-size:1.4rem;color:#000;flex-shrink:0;
+}
+.user-name{font-family:var(--font-h);font-size:1.3rem;letter-spacing:1px;}
+.user-sub{color:var(--muted);font-size:0.8rem;margin-top:2px;}
+.user-balance{margin-left:auto;text-align:right;}
+.balance-val{font-family:var(--font-h);font-size:1.6rem;color:var(--green);}
+.balance-lbl{font-size:0.7rem;color:var(--muted);}
+
+/* ── STATS ROW ── */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.stat-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;text-align:center;}
+.stat-val{font-family:var(--font-h);font-size:1.5rem;}
+.stat-lbl{font-size:0.72rem;color:var(--muted);margin-top:2px;}
+
+/* ── MATCHS LISTE ── */
+.section-title{font-family:var(--font-h);font-size:1.3rem;letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.live-dot{width:8px;height:8px;background:var(--red);border-radius:50%;animation:blink 1.2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+.match-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);
+  padding:16px;margin-bottom:12px;cursor:pointer;transition:all .25s;
+  position:relative;overflow:hidden;
+}
+.match-card:hover{border-color:var(--green);transform:translateY(-2px);}
+.match-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--blue));}
+.match-league{font-size:0.72rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.match-teams{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.team-block{text-align:center;flex:1;}
+.team-flag{font-size:2rem;}
+.team-name{font-size:0.78rem;font-weight:700;margin-top:4px;line-height:1.2;}
+.match-center{text-align:center;}
+.vs-badge{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-family:var(--font-h);font-size:1rem;color:var(--muted);}
+.match-time{font-size:0.72rem;color:var(--muted);margin-top:4px;}
+.odds-row{display:flex;gap:8px;}
+.odd-btn{
+  flex:1;background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:var(--r);padding:10px 6px;text-align:center;cursor:pointer;
+  transition:all .2s;
+}
+.odd-btn:hover,.odd-btn.picked{background:var(--green-dk);border-color:var(--green);}
+.odd-label{font-size:0.68rem;color:var(--muted);display:block;margin-bottom:3px;}
+.odd-val{font-family:var(--font-h);font-size:1.1rem;color:var(--green);}
+
+/* ── BET SLIP STICKY ── */
+.slip-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--bg2);border-top:1px solid var(--green);
+  padding:12px 16px;z-index:100;
+  display:flex;align-items:center;gap:10px;
+  transform:translateY(100%);transition:transform .3s ease;
+}
+.slip-bar.open{transform:none;}
+.slip-info{flex:1;}
+.slip-match{font-size:0.78rem;color:var(--muted);}
+.slip-pick{font-weight:800;font-size:0.9rem;}
+.slip-odds{font-family:var(--font-h);font-size:1.3rem;color:var(--green);margin-right:8px;}
+
+/* ── PANNEAU PARI ── */
+.bet-panel{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);
+  z-index:200;display:none;align-items:flex-end;
+}
+.bet-panel.open{display:flex;animation:fadeIn .2s ease;}
+.bet-sheet{
+  background:var(--bg2);border-radius:var(--r2) var(--r2) 0 0;
+  border-top:3px solid var(--green);
+  padding:24px 18px 32px;width:100%;
+}
+.bet-handle{width:40px;height:4px;background:var(--border);border-radius:4px;margin:0 auto 20px;}
+.bet-match-info{text-align:center;margin-bottom:20px;}
+.bet-match-teams{font-family:var(--font-h);font-size:1.4rem;letter-spacing:1px;margin-bottom:4px;}
+.bet-choice-badge{
+  display:inline-block;background:var(--green-dk);border:1px solid var(--green);
+  border-radius:50px;padding:4px 14px;font-size:0.8rem;color:var(--green);font-weight:700;
+}
+.payout-box{
+  background:var(--bg3);border-radius:var(--r);padding:14px;margin:16px 0;
+  display:flex;flex-direction:column;gap:8px;
+}
+.payout-row{display:flex;justify-content:space-between;font-size:0.85rem;}
+.payout-row.total{border-top:1px solid var(--border);padding-top:10px;margin-top:4px;font-weight:800;}
+.payout-row.total .payout-right{color:var(--green);font-family:var(--font-h);font-size:1.1rem;}
+.payout-right.red{color:var(--red);}
+
+/* ── TERRAIN DE FOOT ── */
+.match-screen-wrap{flex:1;display:flex;flex-direction:column;}
+.scoreboard{
+  background:linear-gradient(180deg,#0a1f0a,var(--bg));
+  padding:20px 16px;text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.score-teams{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;}
+.score-team{text-align:center;}
+.score-flag{font-size:2.5rem;}
+.score-tname{font-size:0.75rem;color:var(--muted);margin-top:2px;}
+.score-num{font-family:var(--font-h);font-size:3.5rem;line-height:1;color:var(--text);}
+.score-num.winning{color:var(--green);}
+.score-sep{font-family:var(--font-h);font-size:1.5rem;color:var(--muted);}
+.match-info-row{display:flex;justify-content:center;align-items:center;gap:16px;font-size:0.8rem;color:var(--muted);}
+.timer-badge{background:var(--bg3);border:1px solid var(--border);border-radius:50px;padding:4px 14px;font-family:var(--font-h);font-size:1rem;color:var(--text);}
+.timer-badge.urgent{border-color:var(--red);color:var(--red);}
+
+/* ── TERRAIN SVG ── */
+.terrain-container{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:10px;background:radial-gradient(ellipse at center,#1a3a1a,#0a1a0a);
+}
+.terrain{
+  width:100%;max-width:460px;
+  aspect-ratio:16/9;
+  position:relative;
+  background:linear-gradient(180deg,#2d5a1b,#1e4011,#2d5a1b);
+  border-radius:12px;
+  border:2px solid rgba(255,255,255,.15);
+  overflow:hidden;
+}
+/* Lignes de terrain */
+.terrain::before{
+  content:'';position:absolute;inset:0;
+  background:
+    /* Ligne médiane */ linear-gradient(90deg,transparent 49.5%,rgba(255,255,255,.25) 49.5%,rgba(255,255,255,.25) 50.5%,transparent 50.5%),
+    /* Rectangle gauche */ linear-gradient(transparent 20%,rgba(255,255,255,.15) 20%,rgba(255,255,255,.15) 20.5%,transparent 20.5%) 0 0 / 20% 100%,
+    linear-gradient(transparent 20%,rgba(255,255,255,.15) 20%,rgba(255,255,255,.15) 20.5%,transparent 20.5%) 80% 0 / 20% 100%;
+  border-radius:10px;
+}
+/* Cercle central */
+.terrain::after{
+  content:'';position:absolute;
+  width:22%;aspect-ratio:1;
+  border:2px solid rgba(255,255,255,.25);border-radius:50%;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+/* Buts */
+.goal-left,.goal-right{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:3%;height:35%;
+  background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.4);
+}
+.goal-left{left:0;border-left:none;border-radius:0 4px 4px 0;}
+.goal-right{right:0;border-right:none;border-radius:4px 0 0 4px;}
+
+/* Balle */
+#ball{
+  position:absolute;
+  width:5%;aspect-ratio:1;
+  background:radial-gradient(circle at 35% 35%,#fff,#ccc);
+  border-radius:50%;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:0 2px 8px rgba(0,0,0,.6);
+  transition:left .5s cubic-bezier(.25,.46,.45,.94),top .4s ease;
+  z-index:10;
+}
+/* Joueurs */
+.player{
+  position:absolute;width:8%;aspect-ratio:1;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;transition:left .4s ease,top .4s ease;z-index:5;
+}
+.p-user{background:rgba(0,230,118,.25);border:2px solid var(--green);}
+.p-ia{background:rgba(255,61,61,.25);border:2px solid var(--red);}
+
+/* Texte action terrain */
+.action-flash{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:var(--font-h);font-size:1.6rem;letter-spacing:2px;
+  color:#fff;text-shadow:0 0 20px rgba(0,230,118,1);
+  opacity:0;pointer-events:none;z-index:20;
+  transition:opacity .1s;
+  white-space:nowrap;
+}
+.action-flash.show{opacity:1;animation:flashAnim .9s ease forwards;}
+@keyframes flashAnim{
+  0%{opacity:1;transform:translate(-50%,-60%) scale(1.2);}
+  60%{opacity:1;transform:translate(-50%,-80%) scale(1);}
+  100%{opacity:0;transform:translate(-50%,-90%) scale(.9);}
+}
+
+/* ── BOUTONS D'ACTION ── */
+.actions-panel{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:14px 14px 22px;
+}
+.actions-label{font-size:0.72rem;color:var(--muted);text-align:center;margin-bottom:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;}
+.actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
+.action-btn{
+  background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:var(--r);padding:12px 6px;
+  text-align:center;cursor:pointer;transition:all .18s;
+  font-family:var(--font-b);
+}
+.action-btn:active{transform:scale(.95);}
+.action-btn.btn-shoot{border-color:var(--green);}
+.action-btn.btn-pass{border-color:var(--blue);}
+.action-btn.btn-dribble{border-color:var(--gold);}
+.action-icon{font-size:1.5rem;display:block;margin-bottom:4px;}
+.action-name{font-size:0.8rem;font-weight:800;display:block;}
+.action-mult{font-size:0.7rem;color:var(--muted);display:block;margin-top:2px;}
+.possession-bar{height:6px;background:var(--bg3);border-radius:50px;overflow:hidden;margin-top:10px;}
+.possession-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:50px;transition:width .5s ease;width:50%;}
+.possession-labels{display:flex;justify-content:space-between;font-size:0.7rem;color:var(--muted);margin-top:4px;}
+
+/* ── RÉSULTAT ── */
+.result-screen{
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  min-height:100vh;padding:32px 20px;text-align:center;
+}
+.result-screen.show{display:flex;animation:fadeIn .4s ease;}
+.result-icon{font-size:5rem;margin-bottom:16px;}
+.result-title{font-family:var(--font-h);font-size:3rem;letter-spacing:2px;margin-bottom:8px;}
+.result-sub{color:var(--muted);margin-bottom:28px;font-size:0.95rem;}
+.result-box{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);
+  padding:24px;width:100%;max-width:360px;margin-bottom:24px;
+}
+.result-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.9rem;}
+.result-row:last-child{border-bottom:none;font-weight:800;font-size:1rem;}
+.green{color:var(--green);}
+.red{color:var(--red);}
+.gold{color:var(--gold);}
+
+/* ── HISTORIQUE ── */
+.history-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.h-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.h-icon.won{background:rgba(0,230,118,.15);}
+.h-icon.lost{background:rgba(255,61,61,.15);}
+.h-info{flex:1;}
+.h-match{font-weight:700;font-size:0.85rem;}
+.h-detail{font-size:0.75rem;color:var(--muted);}
+.h-amount{font-family:var(--font-h);font-size:1rem;}
+
+/* ── BADGE NIVEAU ── */
+.level-bar-wrap{margin-top:10px;}
+.level-track{height:6px;background:var(--bg3);border-radius:50px;overflow:hidden;}
+.level-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--gold),var(--green));transition:width 1s ease;}
+.level-labels{display:flex;justify-content:space-between;font-size:0.7rem;color:var(--muted);margin-top:4px;}
+
+/* ── TOAST ── */
+.toast-wrap{position:fixed;top:80px;right:12px;z-index:500;display:flex;flex-direction:column;gap:6px;}
+.toast{
+  background:var(--bg2);border-left:4px solid var(--green);
+  border-radius:var(--r);padding:10px 16px;
+  font-size:0.85rem;font-weight:700;min-width:200px;
+  box-shadow:0 8px 32px rgba(0,0,0,.5);
+  animation:toastIn .3s ease;
+}
+.toast.red{border-left-color:var(--red);}
+.toast.gold{border-left-color:var(--gold);}
+@keyframes toastIn{from{transform:translateX(100%);opacity:0}to{transform:none;opacity:1}}
+
+/* ── ONGLETS NAVIGATION ── */
+.tab-nav{
+  display:flex;background:var(--bg2);border-bottom:1px solid var(--border);
+  position:sticky;top:57px;z-index:40;
+}
+.tab-btn{
+  flex:1;padding:13px 4px;background:none;border:none;
+  font-family:var(--font-b);font-size:0.75rem;font-weight:700;
+  color:var(--muted);cursor:pointer;
+  border-bottom:2px solid transparent;transition:all .2s;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.tab-btn .tab-icon{font-size:1.1rem;}
+.tab-btn.active{color:var(--green);border-bottom-color:var(--green);}
+.tab-content{display:none;flex:1;}
+.tab-content.active{display:block;}
+
+/* ── RETRAIT MODAL ── */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);
+  backdrop-filter:blur(8px);z-index:300;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.open{display:flex;animation:fadeIn .2s ease;}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:28px 20px;width:100%;max-width:400px;}
+.modal-title{font-family:var(--font-h);font-size:1.5rem;margin-bottom:20px;color:var(--gold);}
+
+/* ── RESPONSIVE EXTRAS ── */
+@media(min-width:480px){
+  .page-wrap{padding:24px;}
+  .terrain{max-width:520px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     ÉCRAN 1 – INSCRIPTION
+════════════════════════════════════════ -->
+<div id="sc-register" class="screen active">
+  <div class="top-bar">
+    <div class="logo">AFRIK<span>BET</span></div>
+    <div style="font-size:0.8rem;color:var(--muted)">⚽ Football Premium</div>
+  </div>
+  <div class="page-wrap">
+    <div class="card">
+      <div class="card-title">🎮 CRÉE TON COMPTE</div>
+      <div class="field">
+        <label>Nom d'utilisateur</label>
+        <input id="r-name" placeholder="Ex: Kofi237" maxlength="20">
+      </div>
+      <div class="field">
+        <label>Numéro de téléphone</label>
+        <input id="r-phone" type="tel" placeholder="07 XX XX XX XX">
+      </div>
+      <div class="field">
+        <label>Moyen de paiement</label>
+        <div class="pay-grid">
+          <div class="pay-opt selected" onclick="selectPay(this,'Orange Money')">
+            <div class="pay-icon">🟠</div>
+            <div class="pay-name">Orange Money</div>
+          </div>
+          <div class="pay-opt" onclick="selectPay(this,'MTN MoMo')">
+            <div class="pay-icon">🟡</div>
+            <div class="pay-name">MTN MoMo</div>
+          </div>
+          <div class="pay-opt" onclick="selectPay(this,'Airtel Money')">
+            <div class="pay-icon">🔴</div>
+            <div class="pay-name">Airtel Money</div>
+          </div>
+          <div class="pay-opt" onclick="selectPay(this,'Wave')">
+            <div class="pay-icon">🔵</div>
+            <div class="pay-name">Wave</div>
+          </div>
+        </div>
+        <input type="hidden" id="r-pay" value="Orange Money">
+      </div>
+      <div class="field">
+        <label>Dépôt initial (FCFA)</label>
+        <input id="r-deposit" type="number" placeholder="5 000" min="500">
+        <div class="quick-grid">
+          <div class="quick-btn" onclick="setVal('r-deposit',500)">500</div>
+          <div class="quick-btn" onclick="setVal('r-deposit',1000)">1K</div>
+          <div class="quick-btn" onclick="setVal('r-deposit',2000)">2K</div>
+          <div class="quick-btn" onclick="setVal('r-deposit',5000)">5K</div>
+          <div class="quick-btn" onclick="setVal('r-deposit',10000)">10K</div>
+          <div class="quick-btn" onclick="setVal('r-deposit',20000)">20K</div>
+        </div>
+      </div>
+      <div id="bonus-hint" style="background:var(--green-dk);border:1px solid var(--green);border-radius:var(--r);padding:12px 14px;margin:12px 0;font-size:0.85rem;display:none">
+        🎁 <strong>Bonus 100% !</strong> Tu déposeras <span id="bonus-show"></span> FCFA et tu reçois <strong style="color:var(--green)" id="bonus-total"></strong> FCFA !
+      </div>
+      <button class="btn btn-green" onclick="doRegister()">REJOINDRE MAINTENANT ⚡</button>
+    </div>
+
+    <div style="text-align:center;color:var(--muted);font-size:0.75rem;padding:8px">
+      ⚠️ Jeu responsable · +18 ans uniquement · Commission 10% appliquée
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     ÉCRAN 2 – MENU PRINCIPAL
+════════════════════════════════════════ -->
+<div id="sc-menu" class="screen">
+  <div class="top-bar">
+    <div class="logo">AFRIK<span>BET</span></div>
+    <div class="balance-pill">💰 <span id="nav-balance">0</span> FCFA</div>
+  </div>
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="openTab('matches',this)">
+      <span class="tab-icon">⚽</span>MATCHS
+    </button>
+    <button class="tab-btn" onclick="openTab('live',this)">
+      <span class="tab-icon">🔴</span>EN DIRECT
+    </button>
+    <button class="tab-btn" onclick="openTab('historique',this)">
+      <span class="tab-icon">📋</span>HISTO
+    </button>
+    <button class="tab-btn" onclick="openTab('profil',this)">
+      <span class="tab-icon">👤</span>PROFIL
+    </button>
+  </div>
+
+  <!-- TAB: MATCHS -->
+  <div id="tab-matches" class="tab-content active">
+    <div class="page-wrap">
+      <div class="user-hero">
+        <div class="avatar" id="m-avatar">K</div>
+        <div>
+          <div class="user-name" id="m-name">Joueur</div>
+          <div class="user-sub" id="m-level">🥉 Bronze · 0 victoires</div>
+        </div>
+        <div class="user-balance">
+          <div class="balance-val" id="m-balance">0</div>
+          <div class="balance-lbl">FCFA</div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val" id="s-joues">0</div>
+          <div class="stat-lbl">Paris joués</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val green" id="s-gagnes">0</div>
+          <div class="stat-lbl">Victoires</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val gold" id="s-streak">0🔥</div>
+          <div class="stat-lbl">Série</div>
+        </div>
+      </div>
+
+      <div class="section-title">⚽ MATCHS À PARIER</div>
+      <div id="matches-list"></div>
+    </div>
+  </div>
+
+  <!-- TAB: EN DIRECT -->
+  <div id="tab-live" class="tab-content">
+    <div class="page-wrap">
+      <div class="section-title"><div class="live-dot"></div> EN DIRECT MAINTENANT</div>
+      <div id="live-list"></div>
+    </div>
+  </div>
+
+  <!-- TAB: HISTORIQUE -->
+  <div id="tab-historique" class="tab-content">
+    <div class="page-wrap">
+      <div class="section-title">📋 MES PARIS</div>
+      <div id="history-list">
+        <div style="text-align:center;color:var(--muted);padding:40px 0">
+          Aucun pari pour l'instant.<br>Commence à jouer !
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: PROFIL -->
+  <div id="tab-profil" class="tab-content">
+    <div class="page-wrap">
+      <div class="card">
+        <div class="card-title">👤 MON PROFIL</div>
+        <div style="text-align:center;margin-bottom:20px">
+          <div class="avatar" id="p-avatar" style="width:70px;height:70px;font-size:1.8rem;margin:0 auto 12px">K</div>
+          <div style="font-family:var(--font-h);font-size:1.4rem" id="p-name">Joueur</div>
+          <div style="color:var(--muted);font-size:0.85rem" id="p-phone">—</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+          <div class="result-row"><span style="color:var(--muted)">Solde</span><span class="green" id="p-balance">0 FCFA</span></div>
+          <div class="result-row"><span style="color:var(--muted)">Moyen de paiement</span><span id="p-pay">—</span></div>
+          <div class="result-row"><span style="color:var(--muted)">Total gagné</span><span class="green" id="p-won">0 FCFA</span></div>
+          <div class="result-row"><span style="color:var(--muted)">Total perdu</span><span class="red" id="p-lost">0 FCFA</span></div>
+          <div class="result-row"><span style="color:var(--muted)">Meilleure cote</span><span class="gold" id="p-best-odds">—</span></div>
+          <div class="result-row"><span style="color:var(--muted)">Victoires consécutives max</span><span id="p-best-streak">0</span></div>
+        </div>
+        <div class="level-bar-wrap">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.8rem">
+            <span id="p-level-name" class="gold">🥉 Bronze</span>
+            <span style="color:var(--muted)" id="p-level-next">Prochain: Argent (3 wins)</span>
+          </div>
+          <div class="level-track"><div class="level-fill" id="p-level-bar" style="width:0%"></div></div>
+          <div class="level-labels"><span>0</span><span id="p-level-max">3 victoires</span></div>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="openWithdraw()" style="margin-bottom:10px">💸 DEMANDER UN RETRAIT</button>
+      <button class="btn btn-outline" onclick="confirmLogout()">🚪 Quitter</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     PANNEAU PARI (bottom sheet)
+════════════════════════════════════════ -->
+<div id="bet-panel" class="bet-panel">
+  <div class="bet-sheet">
+    <div class="bet-handle"></div>
+    <div class="bet-match-info">
+      <div class="bet-match-teams" id="bp-teams">—</div>
+      <div style="color:var(--muted);font-size:0.8rem;margin:4px 0 8px" id="bp-league">—</div>
+      <div class="bet-choice-badge" id="bp-choice">—</div>
+    </div>
+    <div class="field">
+      <label>Montant de ta mise (FCFA)</label>
+      <input id="bp-stake" type="number" placeholder="500" min="100" oninput="calcPayout()">
+      <div class="quick-grid">
+        <div class="quick-btn" onclick="setStake(100)">100</div>
+        <div class="quick-btn" onclick="setStake(500)">500</div>
+        <div class="quick-btn" onclick="setStake(1000)">1K</div>
+        <div class="quick-btn" onclick="setStake(2000)">2K</div>
+        <div class="quick-btn" onclick="setStake(5000)">5K</div>
+        <div class="quick-btn" onclick="setStake(10000)">10K</div>
+      </div>
+    </div>
+    <div class="payout-box">
+      <div class="payout-row"><span>Mise</span><span id="pp-stake">0 FCFA</span></div>
+      <div class="payout-row"><span>Cote</span><span id="pp-odds" class="green">×1.00</span></div>
+      <div class="payout-row"><span>Gain brut</span><span id="pp-gross">0 FCFA</span></div>
+      <div class="payout-row"><span style="color:var(--red)">Commission (10%)</span><span id="pp-comm" class="payout-right red">-0 FCFA</span></div>
+      <div class="payout-row total"><span>🏆 Gain net</span><span id="pp-net" class="payout-right">0 FCFA</span></div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-outline btn-sm" style="flex:1" onclick="closeBetPanel()">Annuler</button>
+      <button class="btn btn-green" style="flex:2" onclick="confirmBet()">⚽ LANCER LE MATCH</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     ÉCRAN 3 – MATCH EN COURS
+════════════════════════════════════════ -->
+<div id="sc-match" class="screen match-screen-wrap">
+  <!-- Tableau de score -->
+  <div class="scoreboard">
+    <div class="score-teams">
+      <div class="score-team">
+        <div class="score-flag" id="sc-flag1">🇸🇳</div>
+        <div class="score-tname" id="sc-name1">MOI</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <div class="score-num" id="sc-s1">0</div>
+        <div class="score-sep">:</div>
+        <div class="score-num" id="sc-s2">0</div>
+      </div>
+      <div class="score-team">
+        <div class="score-flag" id="sc-flag2">🤖</div>
+        <div class="score-tname" id="sc-name2">IA</div>
+      </div>
+    </div>
+    <div class="match-info-row">
+      <span>⚽ <span id="sc-league-live">Ligue 1</span></span>
+      <div class="timer-badge" id="sc-timer">90'</div>
+      <span>🎯 Mise: <strong id="sc-stake-show">0</strong> FCFA</span>
+    </div>
+    <!-- Events récents -->
+    <div id="sc-events" style="font-size:0.75rem;color:var(--muted);margin-top:8px;min-height:18px;transition:all .3s"></div>
+  </div>
+
+  <!-- Terrain -->
+  <div class="terrain-container">
+    <div class="terrain">
+      <div class="goal-left"></div>
+      <div class="goal-right"></div>
+      <!-- Joueurs -->
+      <div class="player p-user" id="pl-user" style="left:25%;top:45%">⚽</div>
+      <div class="player p-user" id="pl-user2" style="left:35%;top:30%">🏃</div>
+      <div class="player p-ia" id="pl-ia" style="left:60%;top:45%">🤖</div>
+      <div class="player p-ia" id="pl-ia2" style="left:70%;top:65%">🤖</div>
+      <!-- Ballon -->
+      <div id="ball"></div>
+      <!-- Flash action -->
+      <div class="action-flash" id="action-flash">BUT !</div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions-panel">
+    <div class="actions-label">🎮 CHOISIS TON ACTION</div>
+    <div class="actions-grid">
+      <div class="action-btn btn-shoot" onclick="doAction('tir')">
+        <span class="action-icon">⚽</span>
+        <span class="action-name">TIR</span>
+        <span class="action-mult">Chance ×1.0</span>
+      </div>
+      <div class="action-btn btn-pass" onclick="doAction('passe')">
+        <span class="action-icon">↗️</span>
+        <span class="action-name">PASSE</span>
+        <span class="action-mult">Sécurité ×0.6</span>
+      </div>
+      <div class="action-btn btn-dribble" onclick="doAction('dribble')">
+        <span class="action-icon">💨</span>
+        <span class="action-name">DRIBBLE</span>
+        <span class="action-mult">Risque ×0.8</span>
+      </div>
+    </div>
+    <!-- Barre de possession -->
+    <div class="possession-labels">
+      <span id="poss-user">MOI 50%</span>
+      <span style="color:var(--muted)">POSSESSION</span>
+      <span id="poss-ia">IA 50%</span>
+    </div>
+    <div class="possession-bar">
+      <div class="possession-fill" id="poss-bar"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     ÉCRAN 4 – RÉSULTAT
+════════════════════════════════════════ -->
+<div id="sc-result" class="screen">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center">
+    <div class="result-icon" id="r-icon">🎉</div>
+    <div class="result-title" id="r-title">VICTOIRE</div>
+    <div class="result-sub" id="r-sub">Félicitations !</div>
+    <div class="result-box">
+      <div class="result-row"><span>Score final</span><span id="r-score" class="green">2 - 1</span></div>
+      <div class="result-row"><span>Mise engagée</span><span id="r-stake">0 FCFA</span></div>
+      <div class="result-row"><span>Cote</span><span id="r-odds" class="green">×1.00</span></div>
+      <div class="result-row"><span style="color:var(--red)">Commission (10%)</span><span id="r-comm" class="red">-0 FCFA</span></div>
+      <div class="result-row"><span>🏆 <strong>Résultat net</strong></span><span id="r-net" class="green">+0 FCFA</span></div>
+      <div class="result-row" style="border-top:2px solid var(--border);margin-top:8px"><span><strong>Nouveau solde</strong></span><span id="r-newbal" class="gold">0 FCFA</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px">
+      <button class="btn btn-green" onclick="backToMenu()">⚽ PARIER À NOUVEAU</button>
+      <button class="btn btn-outline" onclick="openWithdraw()">💸 Retirer mes gains</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     MODAL RETRAIT
+════════════════════════════════════════ -->
+<div id="withdraw-modal" class="modal-bg">
+  <div class="modal">
+    <div class="modal-title">💸 RETRAIT</div>
+    <div id="w-min-warn" style="background:rgba(255,214,0,.08);border:1px solid var(--gold);border-radius:var(--r);padding:10px 14px;font-size:0.82rem;margin-bottom:16px;display:none"></div>
+    <div class="field">
+      <label>Montant à retirer</label>
+      <input id="w-amount" type="number" placeholder="Montant">
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:4px">Solde disponible: <strong id="w-bal" class="green">0 FCFA</strong></div>
+    </div>
+    <div class="field">
+      <label>Numéro <span id="w-pay-label">Mobile Money</span></label>
+      <input id="w-phone" placeholder="07 XX XX XX XX">
+    </div>
+    <div id="w-wins-warn" style="background:rgba(255,214,0,.08);border:1px solid var(--gold);border-radius:var(--r);padding:10px 14px;font-size:0.82rem;margin-bottom:14px;display:none">
+      ⚠️ Il te faut au minimum <strong>3 victoires</strong> pour pouvoir retirer. Tu en as: <strong id="w-wins-count">0</strong>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-outline" onclick="closeWithdraw()" style="flex:1">Annuler</button>
+      <button class="btn btn-gold" onclick="doWithdraw()" style="flex:2">CONFIRMER LE RETRAIT</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toasts -->
+<div class="toast-wrap" id="toasts"></div>
+
+
+<!-- ════════════════════════════════════════
+     JAVASCRIPT COMPLET
+════════════════════════════════════════ -->
+<script>
+// ══════════════════════════════════════════
+//  DONNÉES GLOBALES
+// ══════════════════════════════════════════
+let user = null;
+let ownerProfit = 0;
+
+// Matchs disponibles (football africain + international)
+const MATCHES = [
+  { id:1, league:'🌍 CAN 2025', flag1:'🇸🇳', flag2:'🇨🇲', team1:'Sénégal', team2:'Cameroun', time:'16:00', odds:{home:1.75,draw:3.20,away:3.80}, live:false },
+  { id:2, league:'🌍 AFCON Qualif.', flag1:'🇨🇮', flag2:'🇬🇭', team1:"Côte d'Ivoire", team2:'Ghana', time:'18:30', odds:{home:2.10,draw:3.00,away:2.60}, live:false },
+  { id:3, league:'🌍 AFCON Qualif.', flag1:'🇳🇬', flag2:'🇿🇦', team1:'Nigeria', team2:'Afr. du Sud', time:'20:00', odds:{home:1.90,draw:3.40,away:3.20}, live:false },
+  { id:4, league:'🏆 Liga Africa', flag1:'🇲🇦', flag2:'🇪🇬', team1:'Maroc', team2:'Égypte', time:'21:00', odds:{home:2.20,draw:2.90,away:2.50}, live:false },
+  { id:5, league:'🌍 WAFU Zone B', flag1:'🇧🇫', flag2:'🇲🇱', team1:'Burkina Faso', team2:'Mali', time:'14:00', odds:{home:2.40,draw:2.80,away:2.30}, live:false },
+  { id:6, league:'🏆 Champions League', flag1:'🇪🇸', flag2:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', team1:'Real Madrid', team2:'Arsenal', time:'21:00', odds:{home:1.80,draw:3.60,away:3.90}, live:false },
+  { id:7, league:'🔴 EN DIRECT – 67\'', flag1:'🇸🇳', flag2:'🇬🇳', team1:'Sénégal', team2:'Guinée', time:'En cours', odds:{home:1.55,draw:4.20,away:5.00}, live:true },
+  { id:8, league:'🔴 EN DIRECT – 34\'', flag1:'🇨🇮', flag2:'🇧🇯', team1:"Côte d'Ivoire", team2:'Bénin', time:'En cours', odds:{home:1.45,draw:4.50,away:6.00}, live:true },
+];
+
+// État du pari en cours
+let currentBet = { match:null, pick:'', pickLabel:'', odds:1, stake:0 };
+
+// État du match en cours
+let matchState = {
+  scoreUser:0, scoreIA:0,
+  timeLeft:90, timer:null,
+  multiplier:1,
+  possUser:50, possIA:50,
+  events:[], actionsLeft:12,
+};
+
+// ══════════════════════════════════════════
+//  INSCRIPTION
+// ══════════════════════════════════════════
+document.getElementById('r-deposit').addEventListener('input', function() {
+  const v = parseInt(this.value);
+  const hint = document.getElementById('bonus-hint');
+  if (v >= 500) {
+    hint.style.display = 'block';
+    const bonus = Math.min(v, 50000);
+    document.getElementById('bonus-show').textContent = v.toLocaleString('fr');
+    document.getElementById('bonus-total').textContent = (v + bonus).toLocaleString('fr');
+  } else {
+    hint.style.display = 'none';
+  }
+});
+
+function selectPay(el, val) {
+  document.querySelectorAll('.pay-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('r-pay').value = val;
+}
+
+function setVal(id, v) {
+  document.getElementById(id).value = v;
+  document.getElementById(id).dispatchEvent(new Event('input'));
+}
+
+function doRegister() {
+  const name    = document.getElementById('r-name').value.trim();
+  const phone   = document.getElementById('r-phone').value.trim();
+  const pay     = document.getElementById('r-pay').value;
+  const deposit = parseInt(document.getElementById('r-deposit').value);
+
+  if (!name || name.length < 2)        { toast('❌ Nom trop court', 'red'); return; }
+  if (!phone || phone.replace(/\s/g,'').length < 8) { toast('❌ Numéro invalide', 'red'); return; }
+  if (!pay)                            { toast('❌ Choisis un moyen de paiement', 'red'); return; }
+  if (!deposit || deposit < 100)       { toast('❌ Dépôt minimum 100 FCFA', 'red'); return; }
+
+  // Commission propriétaire : 10% sur dépôt
+  ownerProfit += deposit * 0.10;
+
+  // Bonus premier dépôt 100% (plafonné à 50 000)
+  const bonus = Math.min(deposit, 50000);
+  const startBalance = deposit + bonus;
+
+  user = {
+    name, phone, pay,
+    balance: startBalance,
+    totalWon: 0, totalLost: 0,
+    wins: 0, losses: 0,
+    streak: 0, bestStreak: 0,
+    bestOdds: null,
+    history: [],
+  };
+
+  toast(`🎁 Bonus +${bonus.toLocaleString('fr')} FCFA appliqué !`, 'gold');
+  showScreen('sc-menu');
+  renderAll();
+}
+
+// ══════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function openTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+  if (name === 'historique') renderHistory();
+  if (name === 'profil') renderProfil();
+}
+
+// ══════════════════════════════════════════
+//  RENDU MATCHS
+// ══════════════════════════════════════════
+function renderAll() {
+  renderMatches();
+  renderLive();
+  updateNavBalance();
+}
+
+function renderMatches() {
+  const el = document.getElementById('matches-list');
+  const upcoming = MATCHES.filter(m => !m.live);
+  el.innerHTML = upcoming.map(m => matchCard(m)).join('');
+
+  // Stats
+  document.getElementById('m-avatar').textContent = user.name[0].toUpperCase();
+  document.getElementById('p-avatar').textContent = user.name[0].toUpperCase();
+  document.getElementById('m-name').textContent = user.name;
+  document.getElementById('m-balance').textContent = Math.floor(user.balance).toLocaleString('fr');
+  updateLevelBadge();
+  document.getElementById('s-joues').textContent = user.wins + user.losses;
+  document.getElementById('s-gagnes').textContent = user.wins;
+  document.getElementById('s-streak').textContent = user.streak + '🔥';
+}
+
+function renderLive() {
+  const el = document.getElementById('live-list');
+  const live = MATCHES.filter(m => m.live);
+  if (live.length === 0) {
+    el.innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px 0">Aucun match en direct pour l\'instant</div>';
+    return;
+  }
+  el.innerHTML = live.map(m => matchCard(m, true)).join('');
+}
+
+function matchCard(m, isLive = m.live) {
+  return `
+  <div class="match-card" id="mc-${m.id}">
+    <div class="match-league">
+      ${isLive ? '<div class="live-dot"></div>' : '⏰'}
+      ${m.league} &nbsp;·&nbsp; ${m.time}
+    </div>
+    <div class="match-teams">
+      <div class="team-block">
+        <div class="team-flag">${m.flag1}</div>
+        <div class="team-name">${m.team1}</div>
+      </div>
+      <div class="match-center">
+        <div class="vs-badge">VS</div>
+        <div class="match-time">Cliquez sur une cote</div>
+      </div>
+      <div class="team-block">
+        <div class="team-flag">${m.flag2}</div>
+        <div class="team-name">${m.team2}</div>
+      </div>
+    </div>
+    <div class="odds-row">
+      <div class="odd-btn" id="odd-${m.id}-home" onclick="pickOdd(${m.id},'home',${m.odds.home},'${m.team1}',this)">
+        <span class="odd-label">1 · ${m.team1.substring(0,6)}</span>
+        <span class="odd-val">${m.odds.home.toFixed(2)}</span>
+      </div>
+      <div class="odd-btn" id="odd-${m.id}-draw" onclick="pickOdd(${m.id},'draw',${m.odds.draw},'Nul',this)">
+        <span class="odd-label">X · Nul</span>
+        <span class="odd-val">${m.odds.draw.toFixed(2)}</span>
+      </div>
+      <div class="odd-btn" id="odd-${m.id}-away" onclick="pickOdd(${m.id},'away',${m.odds.away},'${m.team2}',this)">
+        <span class="odd-label">2 · ${m.team2.substring(0,6)}</span>
+        <span class="odd-val">${m.odds.away.toFixed(2)}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════
+//  SÉLECTION COTE + PANNEAU PARI
+// ══════════════════════════════════════════
+function pickOdd(matchId, pick, odds, teamLabel, el) {
+  // Déselectionner tous
+  document.querySelectorAll('.odd-btn').forEach(b => b.classList.remove('picked'));
+  el.classList.add('picked');
+
+  const match = MATCHES.find(m => m.id === matchId);
+  currentBet = { match, pick, pickLabel: teamLabel, odds, stake: 0 };
+
+  // Remplir panneau
+  document.getElementById('bp-teams').textContent = `${match.team1} vs ${match.team2}`;
+  document.getElementById('bp-league').textContent = match.league;
+  document.getElementById('bp-choice').textContent = `${pick === 'home' ? '1' : pick === 'draw' ? 'X' : '2'} · ${teamLabel} · ×${odds.toFixed(2)}`;
+  document.getElementById('pp-odds').textContent = `×${odds.toFixed(2)}`;
+  document.getElementById('bp-stake').value = '';
+  calcPayout();
+  document.getElementById('bet-panel').classList.add('open');
+}
+
+function closeBetPanel() {
+  document.getElementById('bet-panel').classList.remove('open');
+}
+
+function setStake(v) {
+  document.getElementById('bp-stake').value = v;
+  calcPayout();
+}
+
+function calcPayout() {
+  const stake = parseFloat(document.getElementById('bp-stake').value) || 0;
+  const odds = currentBet.odds || 1;
+  const gross = stake * odds;
+  const comm = gross * 0.10;
+  const net = gross - comm;
+  document.getElementById('pp-stake').textContent = stake.toLocaleString('fr') + ' FCFA';
+  document.getElementById('pp-gross').textContent = Math.floor(gross).toLocaleString('fr') + ' FCFA';
+  document.getElementById('pp-comm').textContent = '-' + Math.floor(comm).toLocaleString('fr') + ' FCFA';
+  document.getElementById('pp-net').textContent = Math.floor(net).toLocaleString('fr') + ' FCFA';
+}
+
+function confirmBet() {
+  const stake = parseFloat(document.getElementById('bp-stake').value);
+  if (!stake || stake < 100) { toast('❌ Mise minimum 100 FCFA', 'red'); return; }
+  if (stake > user.balance)  { toast('❌ Solde insuffisant', 'red'); return; }
+  currentBet.stake = stake;
+  closeBetPanel();
+  launchMatch();
+}
+
+// ══════════════════════════════════════════
+//  LANCEMENT DU MATCH
+// ══════════════════════════════════════════
+function launchMatch() {
+  const m = currentBet.match;
+  user.balance -= currentBet.stake;
+  ownerProfit += currentBet.stake * 0.10; // commission sur mise
+
+  // Reset état match
+  matchState = {
+    scoreUser:0, scoreIA:0,
+    timeLeft:90, timer:null,
+    multiplier:1, possUser:50, possIA:50,
+    events:[], actionsLeft:15,
+  };
+
+  // Initialiser terrain
+  document.getElementById('sc-flag1').textContent = m.flag1;
+  document.getElementById('sc-flag2').textContent = m.flag2;
+  document.getElementById('sc-name1').textContent = user.name.substring(0,8);
+  document.getElementById('sc-name2').textContent = 'IA';
+  document.getElementById('sc-league-live').textContent = m.league;
+  document.getElementById('sc-stake-show').textContent = currentBet.stake.toLocaleString('fr');
+  updateScoreDisplay();
+  moveBall(50, 50);
+  document.getElementById('sc-events').textContent = '⏱ Coup de sifflet – Le match commence !';
+
+  showScreen('sc-match');
+
+  // Timer du match (1s = 1 minute de jeu)
+  matchState.timer = setInterval(tickMatch, 1000);
+}
+
+function tickMatch() {
+  if (matchState.timeLeft <= 0) { endMatch(); return; }
+  matchState.timeLeft--;
+
+  const t = matchState.timer;
+  const el = document.getElementById('sc-timer');
+  el.textContent = matchState.timeLeft + "'";
+  el.className = 'timer-badge' + (matchState.timeLeft <= 10 ? ' urgent' : '');
+
+  // IA marque aléatoirement si possession IA > 60%
+  const iaChance = matchState.possIA / 300;
+  if (Math.random() < iaChance) {
+    matchState.scoreIA++;
+    moveBall(90, 50);
+    flashAction(`⚽ BUT IA ! ${matchState.scoreIA}`, false);
+    addEvent(`${90 - matchState.timeLeft}' – ⚽ But de l'IA`);
+    updateScoreDisplay();
+    // Repositionner après but
+    setTimeout(() => moveBall(50, 50), 1200);
+  }
+
+  // Variation aléatoire de possession
+  const drift = (Math.random() - 0.5) * 6;
+  matchState.possUser = Math.max(20, Math.min(80, matchState.possUser + drift));
+  matchState.possIA = 100 - matchState.possUser;
+  updatePossession();
+}
+
+// ══════════════════════════════════════════
+//  ACTIONS JOUEUR
+// ══════════════════════════════════════════
+const ACTION_CONFIG = {
+  tir:    { chance:0.45, possBonus:5,  riskPoss:8,  ia_chance:0.20 },
+  passe:  { chance:0.70, possBonus:8,  riskPoss:3,  ia_chance:0.08 },
+  dribble:{ chance:0.55, possBonus:6,  riskPoss:12, ia_chance:0.15 },
+};
+
+function doAction(type) {
+  if (matchState.timeLeft <= 0) return;
+  if (matchState.actionsLeft <= 0) { toast('Plus d\'actions disponibles !', 'red'); return; }
+  matchState.actionsLeft--;
+
+  const cfg = ACTION_CONFIG[type];
+  const success = Math.random() < cfg.chance;
+
+  if (success) {
+    if (type === 'tir') {
+      matchState.scoreUser++;
+      moveBall(8, 50);
+      flashAction('⚽ BUT !', true);
+      addEvent(`${90 - matchState.timeLeft}' – ⚽ But de ${user.name} !`);
+      updateScoreDisplay();
+      setTimeout(() => moveBall(50, 50), 1200);
+      matchState.possUser = Math.min(85, matchState.possUser + cfg.possBonus);
+    } else if (type === 'passe') {
+      moveBall(45 + Math.random()*15, 30 + Math.random()*40);
+      flashAction('✅ PASSE !', true);
+      matchState.possUser = Math.min(85, matchState.possUser + cfg.possBonus);
+    } else {
+      moveBall(40 + Math.random()*20, 30 + Math.random()*40);
+      flashAction('💨 DRIBBLE !', true);
+      matchState.possUser = Math.min(85, matchState.possUser + cfg.possBonus);
+    }
+  } else {
+    // Échec → contre-attaque IA possible
+    moveBall(50 + Math.random()*30, 30 + Math.random()*40);
+    const labels = { tir:'Tir bloqué 🧱', passe:'Passe interceptée ✋', dribble:'Dribble raté 😬' };
+    flashAction(labels[type], false);
+    matchState.possUser = Math.max(20, matchState.possUser - cfg.riskPoss);
+    // Contre IA
+    if (Math.random() < cfg.ia_chance) {
+      setTimeout(() => {
+        matchState.scoreIA++;
+        moveBall(90, 50);
+        flashAction('⚽ CONTRE IA !', false);
+        addEvent(`${90 - matchState.timeLeft}' – ⚽ Contre de l'IA`);
+        updateScoreDisplay();
+        setTimeout(() => moveBall(50, 50), 1200);
+      }, 800);
+    }
+  }
+
+  matchState.possIA = 100 - matchState.possUser;
+  updatePossession();
+}
+
+// ══════════════════════════════════════════
+//  AFFICHAGE TERRAIN
+// ══════════════════════════════════════════
+function moveBall(xPct, yPct) {
+  const ball = document.getElementById('ball');
+  ball.style.left = xPct + '%';
+  ball.style.top  = yPct + '%';
+  // Bouger joueurs aussi
+  document.getElementById('pl-user').style.left  = Math.max(5,  xPct - 15) + '%';
+  document.getElementById('pl-user2').style.left = Math.max(5,  xPct - 25) + '%';
+  document.getElementById('pl-ia').style.left    = Math.min(85, xPct + 15) + '%';
+  document.getElementById('pl-ia2').style.left   = Math.min(85, xPct + 25) + '%';
+}
+
+function flashAction(text, isGood) {
+  const el = document.getElementById('action-flash');
+  el.textContent = text;
+  el.style.color = isGood ? 'var(--green)' : 'var(--red)';
+  el.classList.remove('show');
+  void el.offsetWidth; // reflow
+  el.classList.add('show');
+}
+
+function updateScoreDisplay() {
+  const s1 = document.getElementById('sc-s1');
+  const s2 = document.getElementById('sc-s2');
+  s1.textContent = matchState.scoreUser;
+  s2.textContent = matchState.scoreIA;
+  s1.className = 'score-num' + (matchState.scoreUser > matchState.scoreIA ? ' winning' : '');
+  s2.className = 'score-num' + (matchState.scoreIA > matchState.scoreUser ? ' winning' : '');
+}
+
+function updatePossession() {
+  const bar = document.getElementById('poss-bar');
+  bar.style.width = matchState.possUser + '%';
+  document.getElementById('poss-user').textContent = `${user.name.split(' ')[0]} ${Math.round(matchState.possUser)}%`;
+  document.getElementById('poss-ia').textContent = `IA ${Math.round(matchState.possIA)}%`;
+}
+
+function addEvent(txt) {
+  matchState.events.unshift(txt);
+  if (matchState.events.length > 3) matchState.events.pop();
+  document.getElementById('sc-events').textContent = matchState.events[0];
+}
+
+// ══════════════════════════════════════════
+//  FIN DE MATCH
+// ══════════════════════════════════════════
+function endMatch() {
+  clearInterval(matchState.timer);
+
+  const su = matchState.scoreUser;
+  const si = matchState.scoreIA;
+  const stake = currentBet.stake;
+  const odds  = currentBet.odds;
+  const pick  = currentBet.pick;
+
+  // Déterminer le résultat réel du match
+  let actualResult;
+  if (su > si)       actualResult = 'home';
+  else if (su < si)  actualResult = 'away';
+  else               actualResult = 'draw';
+
+  // Le joueur a-t-il bien prédit ?
+  const won = (pick === actualResult);
+
+  let netResult = 0;
+  let commAmount = 0;
+
+  if (won) {
+    const gross = stake * odds;
+    commAmount = gross * 0.10;
+    netResult  = gross - commAmount;
+    user.balance += netResult;
+    user.totalWon += netResult;
+    user.wins++;
+    user.streak++;
+    if (user.streak > user.bestStreak) user.bestStreak = user.streak;
+    if (!user.bestOdds || odds > user.bestOdds) user.bestOdds = odds;
+    ownerProfit += commAmount;
+  } else {
+    // Perte : la mise a déjà été déduite
+    netResult = -stake;
+    user.totalLost += stake;
+    user.losses++;
+    user.streak = 0;
+    ownerProfit += stake; // le reste va à la plateforme
+  }
+
+  // Historique
+  user.history.unshift({
+    match: `${currentBet.match.team1} vs ${currentBet.match.team2}`,
+    pick: currentBet.pickLabel,
+    odds, stake, won, net: netResult,
+    score: `${su}-${si}`,
+    date: new Date().toLocaleTimeString('fr',{hour:'2-digit',minute:'2-digit'})
+  });
+
+  // Écran résultat
+  if (won) {
+    document.getElementById('r-icon').textContent  = '🏆';
+    document.getElementById('r-title').textContent = 'VICTOIRE !';
+    document.getElementById('r-title').className   = 'result-title green';
+    document.getElementById('r-sub').textContent   = `Score: ${su} - ${si} · Tu avais prédit: ${currentBet.pickLabel}`;
+    document.getElementById('r-comm').textContent  = '-' + Math.floor(commAmount).toLocaleString('fr') + ' FCFA';
+    document.getElementById('r-net').textContent   = '+' + Math.floor(netResult).toLocaleString('fr') + ' FCFA';
+    document.getElementById('r-net').className     = 'green';
+  } else {
+    document.getElementById('r-icon').textContent  = su === si ? '🤝' : '😔';
+    document.getElementById('r-title').textContent = su === si ? 'MATCH NUL' : 'DÉFAITE';
+    document.getElementById('r-title').className   = 'result-title red';
+    document.getElementById('r-sub').textContent   = `Score: ${su} - ${si} · Tu avais prédit: ${currentBet.pickLabel}`;
+    document.getElementById('r-comm').textContent  = '—';
+    document.getElementById('r-net').textContent   = '-' + stake.toLocaleString('fr') + ' FCFA';
+    document.getElementById('r-net').className     = 'red';
+  }
+
+  document.getElementById('r-score').textContent  = `${su} - ${si}`;
+  document.getElementById('r-stake').textContent  = stake.toLocaleString('fr') + ' FCFA';
+  document.getElementById('r-odds').textContent   = `×${odds.toFixed(2)}`;
+  document.getElementById('r-newbal').textContent = Math.floor(user.balance).toLocaleString('fr') + ' FCFA';
+
+  showScreen('sc-result');
+  updateNavBalance();
+}
+
+// ══════════════════════════════════════════
+//  RETOUR AU MENU
+// ══════════════════════════════════════════
+function backToMenu() {
+  showScreen('sc-menu');
+  renderAll();
+  renderHistory();
+}
+
+// ══════════════════════════════════════════
+//  HISTORIQUE
+// ══════════════════════════════════════════
+function renderHistory() {
+  const el = document.getElementById('history-list');
+  if (!user || user.history.length === 0) {
+    el.innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px 0">Aucun pari pour l\'instant</div>';
+    return;
+  }
+  el.innerHTML = user.history.map(h => `
+    <div class="history-item">
+      <div class="h-icon ${h.won ? 'won' : 'lost'}">${h.won ? '✅' : '❌'}</div>
+      <div class="h-info">
+        <div class="h-match">${h.match}</div>
+        <div class="h-detail">${h.pick} · ×${h.odds.toFixed(2)} · Score: ${h.score} · ${h.date}</div>
+      </div>
+      <div class="h-amount ${h.won ? 'green' : 'red'}">
+        ${h.won ? '+' : ''}${Math.floor(h.net).toLocaleString('fr')} FCFA
+      </div>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════════════
+//  PROFIL
+// ══════════════════════════════════════════
+const LEVELS = [
+  { name:'🥉 Bronze',   wins:0,  max:3  },
+  { name:'🥈 Argent',   wins:3,  max:8  },
+  { name:'🥇 Or',       wins:8,  max:20 },
+  { name:'💎 Diamant',  wins:20, max:50 },
+  { name:'👑 Légende',  wins:50, max:50 },
+];
+
+function getLevel() {
+  let lvl = LEVELS[0];
+  for (const l of LEVELS) { if (user.wins >= l.wins) lvl = l; }
+  return lvl;
+}
+
+function updateLevelBadge() {
+  const lvl = getLevel();
+  document.getElementById('m-level').textContent = `${lvl.name} · ${user.wins} victoire${user.wins>1?'s':''}`;
+}
+
+function renderProfil() {
+  const lvl = getLevel();
+  const nextLvl = LEVELS[Math.min(LEVELS.indexOf(lvl)+1, LEVELS.length-1)];
+  const pct = lvl.wins === nextLvl.wins ? 100 : Math.round(((user.wins - lvl.wins) / (nextLvl.wins - lvl.wins)) * 100);
+
+  document.getElementById('p-name').textContent    = user.name;
+  document.getElementById('p-phone').textContent   = user.phone;
+  document.getElementById('p-pay').textContent     = user.pay;
+  document.getElementById('p-balance').textContent = Math.floor(user.balance).toLocaleString('fr') + ' FCFA';
+  document.getElementById('p-won').textContent     = Math.floor(user.totalWon).toLocaleString('fr') + ' FCFA';
+  document.getElementById('p-lost').textContent    = Math.floor(user.totalLost).toLocaleString('fr') + ' FCFA';
+  document.getElementById('p-best-odds').textContent = user.bestOdds ? `×${user.bestOdds.toFixed(2)}` : '—';
+  document.getElementById('p-best-streak').textContent = user.bestStreak;
+  document.getElementById('p-level-name').textContent = lvl.name;
+  document.getElementById('p-level-next').textContent = nextLvl === lvl ? '👑 Niveau max !' : `Prochain: ${nextLvl.name} (${nextLvl.wins} wins)`;
+  document.getElementById('p-level-bar').style.width = pct + '%';
+  document.getElementById('p-level-max').textContent = nextLvl.wins + ' victoires';
+}
+
+// ══════════════════════════════════════════
+//  RETRAIT
+// ══════════════════════════════════════════
+function openWithdraw() {
+  document.getElementById('w-bal').textContent = Math.floor(user.balance).toLocaleString('fr') + ' FCFA';
+  document.getElementById('w-amount').value = '';
+  document.getElementById('w-phone').value = user.phone;
+  document.getElementById('w-pay-label').textContent = user.pay;
+
+  const winsWarn = document.getElementById('w-wins-warn');
+  const minWarn  = document.getElementById('w-min-warn');
+  document.getElementById('w-wins-count').textContent = user.wins;
+
+  if (user.wins < 3) {
+    winsWarn.style.display = 'block';
+  } else {
+    winsWarn.style.display = 'none';
+  }
+
+  if (user.balance < 500) {
+    minWarn.textContent = '⚠️ Solde minimum pour retrait: 500 FCFA';
+    minWarn.style.display = 'block';
+  } else {
+    minWarn.style.display = 'none';
+  }
+
+  document.getElementById('withdraw-modal').classList.add('open');
+}
+
+function closeWithdraw() {
+  document.getElementById('withdraw-modal').classList.remove('open');
+}
+
+function doWithdraw() {
+  if (user.wins < 3) { toast('❌ 3 victoires minimum pour retirer', 'red'); return; }
+  const amount = parseInt(document.getElementById('w-amount').value);
+  const phone  = document.getElementById('w-phone').value.trim();
+  if (!amount || amount < 500)       { toast('❌ Minimum 500 FCFA', 'red'); return; }
+  if (amount > user.balance)          { toast('❌ Solde insuffisant', 'red'); return; }
+  if (!phone)                         { toast('❌ Numéro requis', 'red'); return; }
+
+  user.balance -= amount;
+  closeWithdraw();
+  updateNavBalance();
+  renderAll();
+  toast(`✅ Retrait de ${amount.toLocaleString('fr')} FCFA demandé via ${user.pay} au ${phone}`, 'gold');
+}
+
+// ══════════════════════════════════════════
+//  UTILITAIRES
+// ══════════════════════════════════════════
+function updateNavBalance() {
+  if (user) document.getElementById('nav-balance').textContent = Math.floor(user.balance).toLocaleString('fr');
+}
+
+function toast(msg, type = 'green') {
+  const c = document.getElementById('toasts');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+function confirmLogout() {
+  if (confirm('Quitter AfrikBet ? Ton solde ne sera pas sauvegardé.')) {
+    user = null; ownerProfit = 0;
+    showScreen('sc-register');
+  }
+}
+</script>
+</body>
+</html>
